@@ -15,7 +15,7 @@ Start with either short. Both include the audio you need to render them locally 
 
 ## Install with Codex
 
-Open your projects folder in Codex on your computer. Click the copy icon on the right of the block and paste the command into chat.
+Start a new chat in Codex on your computer. Copy the entire command, paste it into the chat and send it. If Codex asks for a folder, choose where to keep your projects.
 
 ```text
 Install Cartoon Studio from https://github.com/maximgalson/cartoon-studio.git
@@ -87,6 +87,12 @@ The studio creates a working copy under `projects/`. Codex edits the scene code 
 | Change the look | Edit shapes, colors, poses and movement in your copy of `scene.mjs`. Night Light stores its palette and sound cues in `episode.json`. |
 
 After rewriting the dialogue, run `npm run preview -- --project projects/joke` for a draft with captions and effects. The included voices only match the original lines. To use your recordings, run `node run.mjs --project projects/joke --voice files`.
+
+### Give your characters a voice
+
+> Suggest voices for the barista and the customer. Add a porcelain clink when the barista sets down the second cup. Show me the lines and sound cues first.
+
+Record the lines yourself or choose ElevenLabs or GenAIPro (Lumenon). If ChatGPT Sound is available in Codex, it can create the clink. [Set up voices and sound effects](HOWTO.md#voices-and-sound-effects).
 
 [Scene guide for creators and Codex](HOWTO.md#english) · [Roadmap](ROADMAP.md#english) · [Contribute](CONTRIBUTING.md#english) · [Changes](CHANGELOG.md#english) · [Code under MIT](LICENSE) · [Separate media and brand terms](MATERIALS.md)
 
