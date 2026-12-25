@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
-import {mkdtempSync, readFileSync, readdirSync, cpSync, rmSync, existsSync} from 'node:fs'
+import {writeFileSync, mkdtempSync, readFileSync, readdirSync, cpSync, rmSync, existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
@@ -61,4 +61,15 @@ test('All local documentation links and section anchors resolve', () => {
       }
     }
   }
+})
+
+test('Launcher skips an older Python earlier in PATH', {skip: process.platform === 'win32'}, t => {
+  const cwd = mkdtempSync(join(tmpdir(),'cartoon-python-'))
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}))
+  writeFileSync(join(cwd,'python3'),'#!/bin/sh\nexit 1\n',{mode:0o755})
+  const result = spawnSync(process.execPath,['run.mjs','--help'],{
+    env:{...process.env,PATH:cwd+':'+process.env.PATH},encoding:'utf8'
+  })
+  assert.equal(result.status,0,result.stderr)
+  assert.match(result.stdout,/--project/)
 })

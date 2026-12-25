@@ -1,9 +1,17 @@
 import {spawnSync} from 'node:child_process'
+import {existsSync} from 'node:fs'
+import {delimiter, isAbsolute, join} from 'node:path'
 
-// Use the same interpreter for version detection and rendering.
-const candidates = process.platform === 'win32'
-  ? [['py', '-3'], ['python'], ['python3']]
-  : [['python3'], ['python']]
+// A system Python can precede a newer interpreter in PATH.
+const windows = process.platform === 'win32'
+const candidates = windows ? [['py', '-3']] : []
+const directories = (process.env.PATH ?? '').split(delimiter).filter(isAbsolute)
+for (const name of windows ? ['python.exe', 'python3.exe'] : ['python3', 'python']) {
+  for (const dir of new Set(directories)) {
+    const file = join(dir, name)
+    if (existsSync(file)) candidates.push([file])
+  }
+}
 for (const [command, ...args] of candidates) {
   const probe = spawnSync(command, [...args, '-c', 'import sys; sys.exit(sys.version_info < (3,10))'])
   if (probe.status !== 0) continue
