@@ -1,0 +1,11 @@
+{
+  "title": "It wasn't printing",
+  "language": "en",
+  "finalText": "99 IN QUEUE",
+  "lines": [
+    {"who":"A","text":"How many times did you hit print?","pause":0.21,"shot":"wide"},
+    {"who":"B","text":"Just once.","pause":0.60,"shot":"B"},
+    {"who":"A","text":"There are ninety-nine more copies in the queue!","pause":0.32,"shot":"A"},
+    {"who":"B","text":"Well… it wasn't printing!","pause":1.8,"shot":"B"}
+  ]
+}

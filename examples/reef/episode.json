@@ -1,0 +1,14 @@
+{
+  "title": "Night Light",
+  "stage": "custom",
+  "duration": 8,
+  "colors": {"angler":"#50d5ce", "puffer":"#ff9850", "glow":"#fff7a2"},
+  "cues": [
+    {"sound":"click", "time":1.25},
+    {"sound":"puff", "time":1.73},
+    {"sound":"click", "time":3.35},
+    {"sound":"bubbles", "time":3.75},
+    {"sound":"spark", "time":5.32},
+    {"sound":"bubbles", "time":6.64}
+  ]
+}

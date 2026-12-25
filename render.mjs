@@ -11,7 +11,7 @@ catch {browser=await chromium.launch(launch)}
 let enc
 try{
  const page=await browser.newPage()
- const files=new Map([['/scene.mjs','scene.mjs'],['/three.module.min.js','node_modules/three/build/three.module.min.js'],['/three.core.min.js','node_modules/three/build/three.core.min.js']])
+ const files=new Map([['/scene.mjs',process.argv[3] || 'scene.mjs'],['/three.module.min.js','node_modules/three/build/three.module.min.js'],['/three.core.min.js','node_modules/three/build/three.core.min.js']])
  await page.route('**/*',r=>{
   const url=new URL(r.request().url())
   if(url.origin!=='http://studio.test')return r.abort()

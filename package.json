@@ -1,11 +1,15 @@
 {
   "name": "content2go-cartoon-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "demo": "python3 studio.py --voice demo --width 720",
-    "preview": "python3 studio.py --voice fx --width 360"
+    "demo": "node run.mjs --voice demo --width 720",
+    "preview": "node run.mjs --voice fx --width 360",
+    "demo:en": "node run.mjs --voice demo --project examples/printer-en",
+    "reef": "node run.mjs --project examples/reef",
+    "new": "node new.mjs",
+    "test": "node --test tests/studio.test.mjs"
   },
   "dependencies": {
     "playwright": "1.56.1",
