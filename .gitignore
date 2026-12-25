@@ -1,0 +1,11 @@
+node_modules/
+out/
+voices/
+.env
+.env.*
+*.pem
+*.key
+*.dat
+__pycache__/
+.DS_Store
+.cache/

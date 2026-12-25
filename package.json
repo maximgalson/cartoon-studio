@@ -1,0 +1,14 @@
+{
+  "name": "content2go-cartoon-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "python3 studio.py --voice demo --width 720",
+    "preview": "python3 studio.py --voice fx --width 360"
+  },
+  "dependencies": {
+    "playwright": "1.56.1",
+    "three": "0.179.1"
+  }
+}
